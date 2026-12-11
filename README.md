@@ -47,10 +47,12 @@ Click **Options** (top right) and then click a row and press the new key. If tha
 
 ## Custom art
 
-Put PNGs in `assets/money/` and they replace the drawn versions automatically:
+The game loads its money art from `assets/money/`:
 
-- Bills (landscape orientation): `bill_20.png`, `bill_10.png`, `bill_5.png`, `bill_1.png`
-- Coins (optional, square): `coin_25.png`, `coin_10.png`, `coin_5.png`, `coin_1.png`
+- Bills (landscape orientation): `20_dollar_bill.png`, `10_dollar_bill.png`, `5_dollar_bill.png`, `1_dollar_bill.png`
+- Coins (square): `quarter_front.png`, `dime_front.png`, `nickel_front.png`, `penny_front.png`
+
+Replace any of these files to change the art. The filename mapping lives in `MONEY_FILES` in `cashier_game.py`.
 
 Bills are rotated to stand upright in the drawer and lie flat in the tray. Any missing file falls back to the built-in drawing.
 

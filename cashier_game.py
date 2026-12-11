@@ -220,16 +220,28 @@ def blit_text(surface, font, text, color, pos, anchor="topleft"):
     return rect
 
 
+MONEY_FILES = {
+    "bill_20": "20_dollar_bill.png",
+    "bill_10": "10_dollar_bill.png",
+    "bill_5": "5_dollar_bill.png",
+    "bill_1": "1_dollar_bill.png",
+    "coin_25": "quarter_front.png",
+    "coin_10": "dime_front.png",
+    "coin_5": "nickel_front.png",
+    "coin_1": "penny_front.png",
+}
+
+
 class MoneyArt:
-    """Builds and caches bill and coin surfaces. Uses PNGs from assets/money
-    (e.g. bill_20.png, coin_25.png) when present, otherwise draws them."""
+    """Builds and caches bill and coin surfaces. Uses the PNGs in assets/money
+    named in MONEY_FILES when present, otherwise draws them."""
 
     def __init__(self, fonts):
         self.fonts = fonts
         self.cache = {}
         self.images = {}
         for d in DENOMS:
-            path = MONEY_DIR / f"{d.id}.png"
+            path = MONEY_DIR / MONEY_FILES[d.id]
             if path.is_file():
                 try:
                     self.images[d.id] = pygame.image.load(str(path)).convert_alpha()
